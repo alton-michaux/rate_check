@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RateCheck
 
-## Getting Started
+A clean, consumer-friendly credit card comparison tool. Search a catalog of popular cards, add up to 4 to a compare tray, and see a side-by-side breakdown of what actually matters: APR, fees, rewards, and eligibility.
 
-First, run the development server:
+## Features
+
+- **Search & browse** — filter cards by name or issuer
+- **Compare tray** — add up to 4 cards, persists across page refreshes
+- **Side-by-side table** — APR, fees, rewards, and eligibility in one view
+- **Best-value highlighting** — lowest fees are visually flagged in green
+- **Fully responsive** — works on mobile and desktop
+
+## Tech stack
+
+- [Next.js 14](https://nextjs.org) (App Router)
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS](https://tailwindcss.com)
+- [shadcn/ui](https://ui.shadcn.com)
+- [Zustand](https://zustand-demo.pmnd.rs) — compare tray state
+- [TanStack Query](https://tanstack.com/query) — data fetching
+
+## Getting started
 
 ```bash
+# Install dependencies
+npm install
+
+# Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+No env vars are required to run locally — the app ships with a seeded card dataset.
 
-## Learn More
+To connect a live card data API, add these to `.env.local`:
 
-To learn more about Next.js, take a look at the following resources:
+```
+CARD_API_KEY=your_key_here
+CARD_API_BASE_URL=https://...
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Then update `app/api/cards/route.ts` to call the external API instead of the local dataset.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Zero-config Vercel deployment — just connect the repo.
